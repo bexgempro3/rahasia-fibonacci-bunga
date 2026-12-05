@@ -1,0 +1,641 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 33.93999872,
+  "text": " Pernah perhatiin pusat bunga matahari? Sekilas kelihatan acak, padahal susunannya super rapi. Kalo setiap biji baru tumbuh di sudut sembilan puluh derajat, ruangnya cepat penuh dan saling bertabrakan. Alam punya trik jenius. Sudut emas, seratus tiga puluh tujuh koma lima derajat. Dengan sudut ini, setiap biji mendapat ruang paling efisien, membentuk dua puluh satu dan tiga puluh empat spiral Fibonacci. Bukan cuma bunga matahari. Dari kelopak bunga sampai cangkang keong, matematika diam-diam merancang keindahan alam.",
+  "words": [
+    {
+      "word": "Pernah",
+      "start": 0,
+      "end": 0.2
+    },
+    {
+      "word": "perhatiin",
+      "start": 0.2,
+      "end": 0.86
+    },
+    {
+      "word": "pusat",
+      "start": 0.86,
+      "end": 1.16
+    },
+    {
+      "word": "bunga",
+      "start": 1.16,
+      "end": 1.44
+    },
+    {
+      "word": "matahari?",
+      "start": 1.44,
+      "end": 2.32
+    },
+    {
+      "word": "Sekilas",
+      "start": 2.32,
+      "end": 3.18
+    },
+    {
+      "word": "kelihatan",
+      "start": 3.18,
+      "end": 3.7
+    },
+    {
+      "word": "acak,",
+      "start": 3.7,
+      "end": 4.62
+    },
+    {
+      "word": "padahal",
+      "start": 4.62,
+      "end": 5.14
+    },
+    {
+      "word": "susunannya",
+      "start": 5.14,
+      "end": 5.7
+    },
+    {
+      "word": "super",
+      "start": 5.7,
+      "end": 6
+    },
+    {
+      "word": "rapi.",
+      "start": 6,
+      "end": 6.46
+    },
+    {
+      "word": "Kalo",
+      "start": 7.2,
+      "end": 7.42
+    },
+    {
+      "word": "setiap",
+      "start": 7.42,
+      "end": 7.76
+    },
+    {
+      "word": "biji",
+      "start": 7.76,
+      "end": 8.06
+    },
+    {
+      "word": "baru",
+      "start": 8.06,
+      "end": 8.3
+    },
+    {
+      "word": "tumbuh",
+      "start": 8.3,
+      "end": 8.62
+    },
+    {
+      "word": "di",
+      "start": 8.62,
+      "end": 8.8
+    },
+    {
+      "word": "sudut",
+      "start": 8.8,
+      "end": 9
+    },
+    {
+      "word": "sembilan",
+      "start": 9,
+      "end": 9.34
+    },
+    {
+      "word": "puluh",
+      "start": 9.34,
+      "end": 9.54
+    },
+    {
+      "word": "derajat,",
+      "start": 9.54,
+      "end": 10.52
+    },
+    {
+      "word": "ruangnya",
+      "start": 10.52,
+      "end": 11.04
+    },
+    {
+      "word": "cepat",
+      "start": 11.04,
+      "end": 11.26
+    },
+    {
+      "word": "penuh",
+      "start": 11.26,
+      "end": 11.56
+    },
+    {
+      "word": "dan",
+      "start": 11.56,
+      "end": 11.8
+    },
+    {
+      "word": "saling",
+      "start": 11.8,
+      "end": 12.1
+    },
+    {
+      "word": "bertabrakan.",
+      "start": 12.1,
+      "end": 12.74
+    },
+    {
+      "word": "Alam",
+      "start": 13.42,
+      "end": 13.76
+    },
+    {
+      "word": "punya",
+      "start": 13.76,
+      "end": 14.04
+    },
+    {
+      "word": "trik",
+      "start": 14.04,
+      "end": 14.28
+    },
+    {
+      "word": "jenius.",
+      "start": 14.28,
+      "end": 14.82
+    },
+    {
+      "word": "Sudut",
+      "start": 14.82,
+      "end": 15.64
+    },
+    {
+      "word": "emas,",
+      "start": 15.64,
+      "end": 16.4
+    },
+    {
+      "word": "seratus",
+      "start": 16.4,
+      "end": 16.74
+    },
+    {
+      "word": "tiga",
+      "start": 16.74,
+      "end": 17
+    },
+    {
+      "word": "puluh",
+      "start": 17,
+      "end": 17.22
+    },
+    {
+      "word": "tujuh",
+      "start": 17.22,
+      "end": 17.5
+    },
+    {
+      "word": "koma",
+      "start": 17.5,
+      "end": 17.74
+    },
+    {
+      "word": "lima",
+      "start": 17.74,
+      "end": 17.94
+    },
+    {
+      "word": "derajat.",
+      "start": 17.94,
+      "end": 18.44
+    },
+    {
+      "word": "Dengan",
+      "start": 19.02,
+      "end": 19.22
+    },
+    {
+      "word": "sudut",
+      "start": 19.22,
+      "end": 19.48
+    },
+    {
+      "word": "ini,",
+      "start": 19.48,
+      "end": 19.96
+    },
+    {
+      "word": "setiap",
+      "start": 19.96,
+      "end": 20.4
+    },
+    {
+      "word": "biji",
+      "start": 20.4,
+      "end": 20.68
+    },
+    {
+      "word": "mendapat",
+      "start": 20.68,
+      "end": 21.04
+    },
+    {
+      "word": "ruang",
+      "start": 21.04,
+      "end": 21.32
+    },
+    {
+      "word": "paling",
+      "start": 21.32,
+      "end": 21.74
+    },
+    {
+      "word": "efisien,",
+      "start": 21.74,
+      "end": 22.82
+    },
+    {
+      "word": "membentuk",
+      "start": 22.82,
+      "end": 23.24
+    },
+    {
+      "word": "dua",
+      "start": 23.24,
+      "end": 23.38
+    },
+    {
+      "word": "puluh",
+      "start": 23.38,
+      "end": 23.58
+    },
+    {
+      "word": "satu",
+      "start": 23.58,
+      "end": 23.92
+    },
+    {
+      "word": "dan",
+      "start": 23.92,
+      "end": 24.12
+    },
+    {
+      "word": "tiga",
+      "start": 24.12,
+      "end": 24.32
+    },
+    {
+      "word": "puluh",
+      "start": 24.32,
+      "end": 24.58
+    },
+    {
+      "word": "empat",
+      "start": 24.58,
+      "end": 24.82
+    },
+    {
+      "word": "spiral",
+      "start": 24.82,
+      "end": 25.26
+    },
+    {
+      "word": "Fibonacci.",
+      "start": 25.26,
+      "end": 26.4
+    },
+    {
+      "word": "Bukan",
+      "start": 26.66,
+      "end": 26.86
+    },
+    {
+      "word": "cuma",
+      "start": 26.86,
+      "end": 27.1
+    },
+    {
+      "word": "bunga",
+      "start": 27.1,
+      "end": 27.38
+    },
+    {
+      "word": "matahari.",
+      "start": 27.38,
+      "end": 27.98
+    },
+    {
+      "word": "Dari",
+      "start": 27.98,
+      "end": 28.66
+    },
+    {
+      "word": "kelopak",
+      "start": 28.66,
+      "end": 29.1
+    },
+    {
+      "word": "bunga",
+      "start": 29.1,
+      "end": 29.46
+    },
+    {
+      "word": "sampai",
+      "start": 29.46,
+      "end": 29.74
+    },
+    {
+      "word": "cangkang",
+      "start": 29.74,
+      "end": 30.08
+    },
+    {
+      "word": "keong,",
+      "start": 30.08,
+      "end": 31.02
+    },
+    {
+      "word": "matematika",
+      "start": 31.02,
+      "end": 31.6
+    },
+    {
+      "word": "diam-diam",
+      "start": 31.6,
+      "end": 32.18
+    },
+    {
+      "word": "merancang",
+      "start": 32.18,
+      "end": 32.78
+    },
+    {
+      "word": "keindahan",
+      "start": 32.78,
+      "end": 33.26
+    },
+    {
+      "word": "alam.",
+      "start": 33.26,
+      "end": 33.66
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 6.54,
+      "text": " Pernah perhatiin pusat bunga matahari? Sekilas kelihatan acak, padahal susunannya super rapi.",
+      "tokens": [
+        50365,
+        430,
+        1248,
+        545,
+        680,
+        71,
+        6908,
+        259,
+        31252,
+        267,
+        50045,
+        64,
+        3803,
+        545,
+        3504,
+        30,
+        24285,
+        388,
+        296,
+        803,
+        2081,
+        15178,
+        282,
+        257,
+        27481,
+        11,
+        6887,
+        545,
+        304,
+        3291,
+        409,
+        24225,
+        1687,
+        5099,
+        72,
+        13,
+        50692
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12933916,
+      "compression_ratio": 1.624,
+      "no_speech_prob": 0.00023055077
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.2,
+      "end": 12.84,
+      "text": " Kalo setiap biji baru tumbuh di sudut sembilan puluh derajat, ruangnya cepat penuh dan saling bertabrakan.",
+      "tokens": [
+        50725,
+        591,
+        10334,
+        992,
+        72,
+        569,
+        10317,
+        72,
+        36171,
+        42994,
+        3232,
+        1026,
+        3707,
+        325,
+        20775,
+        21752,
+        8331,
+        3232,
+        1163,
+        1805,
+        267,
+        11,
+        5420,
+        656,
+        7457,
+        45026,
+        267,
+        3435,
+        3232,
+        3277,
+        1845,
+        278,
+        50098,
+        455,
+        424,
+        5225,
+        13,
+        51007
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12933916,
+      "compression_ratio": 1.624,
+      "no_speech_prob": 0.00023055077
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 13.42,
+      "end": 18.48,
+      "text": " Alam punya trik jenius. Sudut emas, seratus tiga puluh tujuh koma lima derajat.",
+      "tokens": [
+        51036,
+        316,
+        4326,
+        32781,
+        1376,
+        74,
+        361,
+        268,
+        4872,
+        13,
+        12323,
+        325,
+        846,
+        296,
+        11,
+        816,
+        37926,
+        256,
+        9900,
+        8331,
+        3232,
+        2604,
+        73,
+        3232,
+        5207,
+        64,
+        2364,
+        64,
+        1163,
+        1805,
+        267,
+        13,
+        51289
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12933916,
+      "compression_ratio": 1.624,
+      "no_speech_prob": 0.00023055077
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 19.02,
+      "end": 26.019999,
+      "text": " Dengan sudut ini, setiap biji mendapat ruang paling efisien, membentuk dua puluh satu dan tiga puluh empat spiral Fibonacci.",
+      "tokens": [
+        51316,
+        6458,
+        1275,
+        3707,
+        325,
+        7408,
+        11,
+        992,
+        72,
+        569,
+        10317,
+        72,
+        31161,
+        22602,
+        5420,
+        656,
+        49626,
+        31482,
+        271,
+        1053,
+        11,
+        27942,
+        317,
+        2034,
+        40173,
+        8331,
+        3232,
+        27679,
+        3277,
+        256,
+        9900,
+        8331,
+        3232,
+        4012,
+        267,
+        25165,
+        479,
+        897,
+        266,
+        43870,
+        13,
+        51666
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.12933916,
+      "compression_ratio": 1.624,
+      "no_speech_prob": 0.00023055077
+    },
+    {
+      "id": 4,
+      "seek": 2602,
+      "start": 26.019999,
+      "end": 33.94,
+      "text": " Bukan cuma bunga matahari. Dari kelopak bunga sampai cangkang keong, matematika diam-diam merancang keindahan alam.",
+      "tokens": [
+        50365,
+        363,
+        22324,
+        44630,
+        50045,
+        64,
+        3803,
+        545,
+        3504,
+        13,
+        413,
+        3504,
+        31332,
+        404,
+        514,
+        50045,
+        64,
+        38569,
+        393,
+        70,
+        74,
+        656,
+        803,
+        556,
+        11,
+        3803,
+        8615,
+        5439,
+        7484,
+        12,
+        67,
+        2918,
+        3551,
+        4463,
+        656,
+        803,
+        471,
+        21436,
+        419,
+        335,
+        13,
+        50761
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08324045,
+      "compression_ratio": 1.2747253,
+      "no_speech_prob": 0.0021190643
+    }
+  ]
+}

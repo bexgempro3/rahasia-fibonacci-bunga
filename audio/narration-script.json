@@ -1,0 +1,26 @@
+{
+  "voice": "Sulafat",
+  "defaultStyle": "warm curious educational",
+  "scenes": [
+    {
+      "text": "Pernah perhatiin pusat bunga matahari? <short pause> Sekilas kelihatan acak, padahal susunannya super rapi.",
+      "style": "warm inviting curious"
+    },
+    {
+      "text": "Kalau setiap biji baru tumbuh di sudut sembilan puluh derajat, ruangnya cepat penuh dan saling bertabrakan.",
+      "style": "clear explanatory"
+    },
+    {
+      "text": "Alam punya trik jenius: <short pause> sudut emas, seratus tiga puluh tujuh koma lima derajat.",
+      "style": "awed discovery"
+    },
+    {
+      "text": "Dengan sudut ini, setiap biji mendapat ruang paling efisien, membentuk dua puluh satu dan tiga puluh empat spiral Fibonacci.",
+      "style": "enthusiastic clear"
+    },
+    {
+      "text": "Bukan cuma bunga matahari. <short pause> Dari kelopak bunga sampai cangkang keong, matematika diam-diam merancang keindahan alam.",
+      "style": "warm reflective closing"
+    }
+  ]
+}

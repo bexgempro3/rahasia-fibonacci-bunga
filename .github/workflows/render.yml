@@ -1,0 +1,147 @@
+name: Render Film
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+          pip install numpy scipy soundfile
+
+      - name: Download CC0 SFX & Build Audio Mix
+        run: |
+          mkdir -p assets/sfx
+          node scripts/cinecode/sfx.mjs get --url "https://cdn.freesound.org/previews/182/182529_3153523-hq.mp3" --out assets/sfx/birds.wav
+          node scripts/cinecode/events.mjs . --out audio/events.json --angle swiftshader
+          python3 audio/mix.py
+
+      - name: Look-Dev, Storyboard & Contact-Sheet QA
+        run: |
+          node scripts/cinecode/still.mjs . 1.5 10.5 16.5 23.0 32.0 --size 1280x720 --scale 0.5 --sheet out/storyboard.jpg --angle swiftshader
+          node scripts/cinecode/still.mjs . --count 6 --size 1280x720 --scale 0.5 --sheet out/qa/contact-scenes.jpg --angle swiftshader
+          node scripts/cinecode/still.mjs . --range 14.5:16.5:0.4 --size 1280x720 --scale 0.5 --sheet out/qa/contact-motion.jpg --angle swiftshader
+
+      - name: Upload QA sheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-sheets
+          path: |
+            out/storyboard.jpg
+            out/qa/contact-scenes.jpg
+            out/qa/contact-motion.jpg
+          retention-days: 1
+
+      - name: Upload bundle for render matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-bundle
+          path: |
+            index.html
+            package.json
+            src/
+            scripts/
+            audio/mix.wav
+            node_modules/
+          retention-days: 1
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+
+      - name: Install Playwright headless shell
+        run: npx playwright-core install chromium-headless-shell
+
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          node scripts/render-chunk.mjs . \
+            --chunk ${{ matrix.chunk }} \
+            --chunks 12 \
+            --fps 24 \
+            --size 1280x720 \
+            --workers 2 \
+            --angle swiftshader \
+            --out out/chunk_${{ matrix.chunk }}.mp4
+
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk_${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download bundle audio
+        uses: actions/download-artifact@v4
+        with:
+          name: film-bundle
+          path: bundle
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Concatenate & Mux with EBU R128 (-14 LUFS)
+        run: |
+          mkdir -p out
+          for i in $(seq 0 11); do
+            echo "file '$(pwd)/chunks/chunk_${i}.mp4'" >> list.txt
+          done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy out/video_only.mp4
+
+          LN_JSON=$(ffmpeg -hide_banner -i bundle/audio/mix.wav -af "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json" -f null - 2>&1 | sed -n '/{/,/}/p')
+          MI=$(echo "$LN_JSON" | jq -r '.input_i')
+          MTP=$(echo "$LN_JSON" | jq -r '.input_tp')
+          MLRA=$(echo "$LN_JSON" | jq -r '.input_lra')
+          MTH=$(echo "$LN_JSON" | jq -r '.input_thresh')
+          OFF=$(echo "$LN_JSON" | jq -r '.target_offset')
+
+          ffmpeg -y -loglevel error -i out/video_only.mp4 -i bundle/audio/mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy \
+            -af "loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=${MI}:measured_TP=${MTP}:measured_LRA=${MLRA}:measured_thresh=${MTH}:offset=${OFF},aformat=sample_rates=48000:channel_layouts=stereo,apad" \
+            -c:a aac -b:a 128k -ar 48000 -ac 2 -shortest -movflags +faststart out/film.mp4
+
+      - name: Verify final MP4
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels -of json out/film.mp4
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+
+      - name: Upload final film
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: out/film.mp4
+          retention-days: 7

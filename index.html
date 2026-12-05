@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahasia Angka Fibonacci di Alam</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #1e1610;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+    }
+    canvas#gl {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      display: block;
+    }
+    svg#hud {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      pointer-events: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1280" height="720"></canvas>
+    <svg id="hud" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
