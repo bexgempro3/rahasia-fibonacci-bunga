@@ -57,7 +57,6 @@ jobs:
             src/
             scripts/
             audio/mix.wav
-            node_modules/
           retention-days: 1
 
   render:
@@ -80,6 +79,7 @@ jobs:
       - name: Install Playwright headless shell & ffmpeg
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
+          npm install
           npx playwright-core install --with-deps chromium-headless-shell
 
       - name: Render chunk ${{ matrix.chunk }}
