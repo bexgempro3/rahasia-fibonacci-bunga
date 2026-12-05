@@ -44,7 +44,7 @@ def build_event_sound(e, rng):
 
     if t_type == "petal_unfurl":
         dur = 1.6
-        sw = swept_bp(pink(dur), np.linspace(450, 1200, int(dur * SR)), q=2.0)
+        sw = swept_bp(pink(dur), (450, 1200), bw_ratio=0.4)
         return fade(norm(sw) * env_ar(dur, 0.25, 0.9), 0.05, 0.2) * 0.45
 
     if t_type == "scene_90_start":
@@ -86,7 +86,7 @@ def build_event_sound(e, rng):
 
     if t_type == "finale_pullback":
         dur = 2.2
-        sw = swept_bp(pink(dur), np.linspace(300, 900, int(dur * SR)), q=1.8)
+        sw = swept_bp(pink(dur), (300, 900), bw_ratio=0.4)
         return fade(norm(sw) * env_ar(dur, 0.4, 1.2), 0.05, 0.3) * 0.38
 
     if t_type == "nautilus_chime":
