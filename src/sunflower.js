@@ -161,7 +161,7 @@ export function createSunflower(terracottaTex) {
       const sway = Math.sin(t * 1.4 + i * 0.7) * 0.025;
       dummy.position.set(Math.cos(ang) * 0.78, 0.23, Math.sin(ang) * 0.78);
       dummy.rotation.set(0, -ang + Math.PI / 2, 0);
-      dummy.rotateX(-Math.PI / 2 + petalTiltBase + sway);
+      dummy.rotateX(Math.PI / 2 - petalTiltBase + sway);
       dummy.scale.setScalar(lerp(0.75, 1.0, openT));
       dummy.updateMatrix();
       outerPetals.setMatrixAt(i, dummy.matrix);
@@ -173,7 +173,7 @@ export function createSunflower(terracottaTex) {
       const sway = Math.cos(t * 1.6 + i * 0.9) * 0.022;
       dummy.position.set(Math.cos(ang) * 0.74, 0.255, Math.sin(ang) * 0.74);
       dummy.rotation.set(0, -ang + Math.PI / 2, 0);
-      dummy.rotateX(-Math.PI / 2 + petalTiltBase * 1.15 + 0.07 + sway);
+      dummy.rotateX(Math.PI / 2 - (petalTiltBase * 1.15 + 0.07) + sway);
       dummy.scale.setScalar(lerp(0.7, 1.0, openT));
       dummy.updateMatrix();
       innerPetals.setMatrixAt(i, dummy.matrix);

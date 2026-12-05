@@ -2,21 +2,21 @@ import * as THREE from "three";
 import { GOLDEN_ANGLE, PALETTE, mulberry32 } from "./palette.js";
 
 function createNautilusGeometry() {
-  // Logarithmic spiral tube for nautilus shell
+  // Logarithmic spiral tube for plump nautilus shell
   const points = [];
   const steps = 90;
   for (let i = 0; i <= steps; i++) {
     const u = i / steps;
-    const theta = u * Math.PI * 4.2;
-    const r = 0.035 * Math.exp(0.32 * theta);
+    const theta = u * Math.PI * 3.4;
+    const r = 0.04 * Math.exp(0.24 * theta);
     points.push(new THREE.Vector3(Math.cos(theta) * r, 0, Math.sin(theta) * r));
   }
   const curve = new THREE.CatmullRomCurve3(points);
   const tubeSegs = 90;
   const radialSegs = 16;
-  const geo = new THREE.TubeGeometry(curve, tubeSegs, 0.14, radialSegs, false);
+  const geo = new THREE.TubeGeometry(curve, tubeSegs, 0.24, radialSegs, false);
 
-  // Taper tube radius along spiral so inner coils are tiny and mouth is wide
+  // Taper tube radius along spiral so inner coils are compact and mouth is plump
   const pos = geo.attributes.position;
   const ringCount = tubeSegs + 1;
   const vertsPerRing = radialSegs + 1;
@@ -26,7 +26,7 @@ function createNautilusGeometry() {
   for (let i = 0; i < ringCount; i++) {
     const u = i / tubeSegs;
     curve.getPointAt(u, center);
-    const scale = 0.08 + 1.15 * Math.pow(u, 1.45);
+    const scale = 0.12 + 1.05 * Math.pow(u, 1.3);
     for (let j = 0; j < vertsPerRing; j++) {
       const idx = i * vertsPerRing + j;
       v.fromBufferAttribute(pos, idx);
