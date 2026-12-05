@@ -19,8 +19,9 @@ jobs:
 
       - name: Install dependencies
         run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg jq
           npm install
-          npx playwright-core install chromium-headless-shell
+          npx playwright-core install --with-deps chromium-headless-shell
           pip install numpy scipy soundfile
 
       - name: Download CC0 SFX & Build Audio Mix
@@ -76,8 +77,10 @@ jobs:
         with:
           name: film-bundle
 
-      - name: Install Playwright headless shell
-        run: npx playwright-core install chromium-headless-shell
+      - name: Install Playwright headless shell & ffmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npx playwright-core install --with-deps chromium-headless-shell
 
       - name: Render chunk ${{ matrix.chunk }}
         run: |
@@ -116,6 +119,7 @@ jobs:
 
       - name: Concatenate & Mux with EBU R128 (-14 LUFS)
         run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg jq
           mkdir -p out
           for i in $(seq 0 11); do
             echo "file '$(pwd)/chunks/chunk_${i}.mp4'" >> list.txt
